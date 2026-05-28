@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Vexon Photography | 3D Premium</title>
+    
+    <!-- Scripts & Styles -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body { background-color: #030303; color: #ffffff; font-family: 'Inter', sans-serif; overflow: hidden; }
+        
+        .glass-panel {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.01) 100%);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+        }
+        
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .blend-screen { mix-blend-mode: screen; opacity: 0.9; }
+
+        section { transform-style: preserve-3d; will-change: transform, opacity; }
+
+        /* Mobile Optimized Swiper Layout */
+        .swiper { width: 100%; height: 100vh; display: block; }
+        .swiper-slide { display: flex; justify-content: center; align-items: center; perspective: 1200px; width: 100%; height: 100%; }
+        
+        /* Mobile වලදී image එක screen එකෙන් එලියට පනින්නේ නැති වෙන්න auto scaling */
+        .swiper-slide img { 
+            max-height: 75vh; 
+            max-width: 88vw; 
+            object-fit: contain; 
+            border-radius: 16px; 
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8); 
+            will-change: transform;
+        }
+
+        /* Fluid Column Fix for Mobile Parallax */
+        .gallery-column { will-change: transform; transition: transform 0.1s ease-out; }
+    </style>
+</head>
+<body class="antialiased select-none">
+
+    <!-- 1. HERO SCREEN -->
+    <section id="hero-screen" class="fixed inset-0 w-full h-screen z-30 flex flex-col items-center justify-center overflow-hidden transform-origin-center">
+        <video id="bg-video" autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover scale-105 pointer-events-none">
+            <source src="https://res.cloudinary.com/dyfwks8az/video/upload/v1779958914/Black_Liquid_4K_Ultra_HD_Engine_Wallpaper_Screensaver_-_Black_Wallpaper_1min_fixed.webm_tszc8n.webm" type="video/webm">
+        </video>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#010101] via-black/40 to-black/80"></div>
+
+        <div id="hero-content" class="relative z-10 text-center px-6 md:px-12 py-10 md:py-14 rounded-[2.5rem] md:rounded-[3rem] glass-panel max-w-3xl mx-4">
+            <img src="wm.png" alt="Vexon" class="h-12 md:h-16 mx-auto mb-6 md:mb-8 blend-screen">
+            <h1 class="text-2xl md:text-5xl tracking-[0.2em] text-white mb-4 font-light uppercase">Vexon Photography</h1>
+            <p class="text-[9px] md:text-xs tracking-[0.4em] uppercase text-white/70 mb-8 md:mb-10">Luxury • Elegance • Timeless</p>
+            <button id="enter-btn" class="bg-white text-black px-8 md:px-10 py-3.5 md:py-4 rounded-full text-[9px] md:text-[10px] tracking-[0.3em] uppercase hover:bg-neutral-300 transition-all font-bold shadow-[0_0_30px_rgba(255,255,255,0.2)]">
+                Explore Portfolio
+            </button>
+        </div>
+    </section>
+
+    <!-- 2. CATEGORIES SCREEN -->
+    <section id="categories-screen" class="fixed inset-0 w-full h-screen z-40 overflow-y-auto no-scrollbar hidden bg-[#030303]" style="perspective: 1500px;">
+        <nav class="sticky top-0 w-full z-50 bg-black/60 backdrop-blur-2xl border-b border-white/5 px-6 py-4 md:py-5 flex justify-center items-center">
+            <img src="wm.png" alt="Logo" class="h-6 md:h-8 blend-screen">
+        </nav>
+        <div class="max-w-7xl mx-auto px-4 py-10 md:py-16">
+            <h2 class="text-center text-[9px] md:text-[10px] tracking-[0.5em] uppercase text-white/40 mb-10 md:mb-16">Select A Collection</h2>
+            <div id="categories-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-10"></div>
+        </div>
+    </section>
+
+    <!-- 3. PORTFOLIO GALLERY SCREEN -->
+    <section id="portfolio-screen" class="fixed inset-0 w-full h-screen z-50 overflow-y-auto no-scrollbar hidden bg-[#030303]" style="perspective: 1500px;">
+        <nav class="sticky top-0 w-full z-50 bg-black/60 backdrop-blur-2xl border-b border-white/5 px-4 md:px-6 py-4 flex justify-between items-center">
+            <button id="back-to-categories" class="text-[9px] md:text-[10px] tracking-[0.2em] uppercase opacity-60 hover:opacity-100 transition px-4 py-2 border border-white/10 rounded-full">
+                &larr; Back
+            </button>
+            <span id="shoot-title-display" class="text-[10px] md:text-xs font-semibold tracking-[0.4em] uppercase text-white/90">Shoot Name</span>
+            <div class="w-16 md:w-20"></div> 
+        </nav>
+        <main class="max-w-7xl mx-auto px-3 md:px-4 py-8 md:py-12">
+            <div id="gallery" class="flex items-start gap-3 md:gap-6 pb-40">
+                <div id="col-left" class="gallery-column flex flex-col gap-3 md:gap-6 w-1/2"></div>
+                <div id="col-right" class="gallery-column flex flex-col gap-3 md:gap-6 w-1/2 mt-8 md:mt-20"></div>
+            </div>
+        </main>
+    </section>
+
+    <!-- 4. LIGHTBOX SCREEN -->
+    <div id="lightbox" class="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-black/95 backdrop-blur-3xl opacity-0 pointer-events-none transition-opacity duration-400">
+        <div class="absolute top-0 w-full flex justify-between items-center p-4 md:p-6 z-50">
+            <span class="text-[9px] tracking-[0.3em] uppercase text-white/40">Swipe to Explore</span>
+            <button onclick="closeLightbox()" class="p-2.5 bg-white/5 backdrop-blur-md rounded-full text-white/60 hover:text-white transition transform active:scale-90 border border-white/10">
+                <svg class="w-4 h-4 md:w-5 md:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+
+        <div class="swiper mySwiper w-full h-full flex items-center justify-center">
+            <div class="swiper-wrapper" id="swiper-wrapper-container"></div>
+        </div>
+        
+        <img src="wm.png" class="absolute bottom-8 md:bottom-12 h-6 md:h-8 blend-screen pointer-events-none opacity-40">
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
